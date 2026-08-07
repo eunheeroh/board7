@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리반 칭찬 포인트 보드</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 앱 제목과 설정 진입 -->
+  <header class="app-header">
+    <h1 class="app-title">우리반 칭찬 포인트 보드</h1>
+    <button class="settings-button" type="button" aria-label="설정 열기" title="설정">
+      <span aria-hidden="true">&#9881;</span>
+    </button>
+  </header>
+
+  <!-- 학생 카드 보드와 표시 순서 제어 -->
+  <main>
+    <p id="storageWarning" class="storage-warning" role="alert" hidden>
+      이 브라우저에서는 자동 저장을 사용할 수 없습니다. 페이지를 닫기 전에 데이터를 내보내 주세요.
+    </p>
+
+    <div class="board-toolbar">
+      <p id="studentCount" class="student-count" aria-live="polite"></p>
+      <div class="sort-control" role="group" aria-label="학생 카드 정렬 방식">
+        <button class="sort-button is-active" type="button" data-sort="points" aria-pressed="true">포인트 높은 순</button>
+        <button class="sort-button" type="button" data-sort="registration" aria-pressed="false">등록한 순</button>
+      </div>
+    </div>
+
+    <section id="studentGrid" class="student-grid" aria-label="학생별 칭찬 포인트"></section>
+  </main>
+
+  <!-- 학생 관리, 포인트 초기화, 백업/복원 설정 -->
+  <dialog id="settingsModal" class="settings-modal" aria-labelledby="settingsTitle">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">설정</h2>
+        <button id="closeSettingsButton" class="modal-close-button" type="button" aria-label="설정 닫기">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <section class="settings-section" aria-labelledby="studentManagementTitle">
+          <h3 id="studentManagementTitle" class="settings-section-title">학생 명단 관리</h3>
+
+          <form id="singleAddForm" class="single-add-form">
+            <input id="studentNameInput" class="settings-input" type="text" maxlength="30" placeholder="학생 이름" aria-label="추가할 학생 이름" required>
+            <button class="action-button" type="submit">추가</button>
+          </form>
+
+          <form id="batchAddForm" class="batch-add-form">
+            <textarea id="batchNamesInput" class="settings-textarea" maxlength="2000" placeholder="한 줄에 학생 이름 한 명" aria-label="일괄 등록할 학생 이름 목록" required></textarea>
+            <button class="action-button secondary" type="submit">일괄 등록</button>
+          </form>
+
+          <ul id="settingsStudentList" class="student-list" aria-label="등록된 학생 목록"></ul>
+        </section>
+
+        <section class="settings-section" aria-labelledby="pointManagementTitle">
+          <h3 id="pointManagementTitle" class="settings-section-title">포인트 관리</h3>
+          <button id="resetPointsButton" class="action-button danger reset-button" type="button">전체 포인트 초기화</button>
+        </section>
+
+        <section class="settings-section" aria-labelledby="backupTitle">
+          <h3 id="backupTitle" class="settings-section-title">백업 및 복원</h3>
+          <div class="backup-actions">
+            <button id="exportExcelButton" class="action-button" type="button">엑셀로 내보내기</button>
+            <button id="exportBackupButton" class="action-button secondary" type="button">JSON 백업</button>
+            <button id="importDataButton" class="action-button secondary" type="button">데이터 불러오기</button>
+          </div>
+          <input id="backupFileInput" class="visually-hidden" type="file" accept=".json,application/json" aria-label="복원할 JSON 백업 파일 선택">
+          <p id="backupStatus" class="backup-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 모든 앱 동작은 외부 스크립트에서 처리 -->
+  <script src="script.js" defer></script>
+</body>
+</html>
